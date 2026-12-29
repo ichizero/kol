@@ -287,7 +287,7 @@ func (l *list[E]) Reversed() List[E] {
 
 func (l *list[E]) Shuffled() List[E] {
 	cloned := slices.Clone(l.elements)
-	rand.Shuffle(len(cloned), func(i, j int) { //nolint:gosec // Shuffling needs no cryptographic randomness.
+	rand.Shuffle(len(cloned), func(i, j int) {
 		cloned[i], cloned[j] = cloned[j], cloned[i]
 	})
 	return NewList(cloned...)
